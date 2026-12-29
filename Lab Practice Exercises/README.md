@@ -7,7 +7,7 @@
 ![Status](https://img.shields.io/badge/CORE_STACK-VERIFIED-0F766E?style=for-the-badge)
 ![Labs](https://img.shields.io/badge/LAB_GUIDES-39-2563EB?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/ARCHITECTURE-MICROSERVICES-7C3AED?style=for-the-badge)
-![Developer](https://img.shields.io/badge/DEVELOPER-Praveen Papasani-10203A?style=for-the-badge)
+
 
 <br>
 
