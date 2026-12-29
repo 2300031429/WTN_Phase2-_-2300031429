@@ -1,0 +1,7 @@
+package com.campusflow.studentservice;
+import org.springframework.stereotype.Component;import org.springframework.beans.factory.annotation.Value;import org.springframework.kafka.core.KafkaTemplate;import com.fasterxml.jackson.databind.ObjectMapper;import org.slf4j.*;import java.util.*;
+@Component public class RegistrationPublisher {
+ private final KafkaTemplate<String,String> kafka;private final ObjectMapper json;private final boolean enabled;private final Logger log=LoggerFactory.getLogger(getClass());
+ public RegistrationPublisher(KafkaTemplate<String,String> kafka,ObjectMapper json,@Value("${campus.kafka.enabled:false}") boolean enabled){this.kafka=kafka;this.json=json;this.enabled=enabled;}
+ public void publish(Student s){if(!enabled)return;try{String event=json.writeValueAsString(Map.of("eventId",UUID.randomUUID().toString(),"type","STUDENT_REGISTERED","studentId",s.studentId,"studentName",s.studentName));kafka.send("student-events",s.studentId.toString(),event).whenComplete((result,error)->{if(error!=null)log.error("Student registration event was not sent",error);else log.info("Student event published: {}",s.studentId);});}catch(Exception error){log.error("Could not queue registration event",error);}}
+}

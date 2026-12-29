@@ -1,0 +1,36 @@
+CampusFlow validation — selected actual test/build summary lines
+
+Monolith:
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.26 s -- in com.campusflow.monolith.StudentServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 32.59 s -- in com.campusflow.monolith.StudentApiTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] monolith ........................................... SUCCESS [ 52.209 s]
+[INFO] BUILD SUCCESS
+
+Microservices:
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.27 s -- in com.campusflow.studentservice.StudentServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] campusflow-backend ................................. SUCCESS [  0.002 s]
+[INFO] student-service .................................... SUCCESS [01:04 min]
+[INFO] course-service ..................................... SUCCESS [  1.615 s]
+[INFO] marks-service ...................................... SUCCESS [  1.235 s]
+[INFO] eureka-server ...................................... SUCCESS [  6.483 s]
+[INFO] api-gateway ........................................ SUCCESS [  3.295 s]
+[INFO] BUILD SUCCESS
+
+React:
+vite v6.4.6 building for production...
+transforming...
+✓ 1594 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.42 kB │ gzip:  0.30 kB
+dist/assets/index-Cvmzypym.css    8.62 kB │ gzip:  2.60 kB
+dist/assets/index-D7MH5FbK.js   293.55 kB │ gzip: 91.99 kB
+✓ built in 25.84s
+
+Angular:
+❯ Building...
+✔ Building...
+                      | Initial total | 799.58 kB |               173.39 kB
+Application bundle generation complete. [35.131 seconds]

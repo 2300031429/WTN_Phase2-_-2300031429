@@ -1,0 +1,3 @@
+package com.campusflow.marksservice;
+import java.util.*;import org.springframework.web.bind.annotation.*;
+@RestController @RequestMapping("/marks/notifications") public class NotificationController {private final NotificationRepository repository;public NotificationController(NotificationRepository repository){this.repository=repository;}@GetMapping public List<Notification> list(){return repository.findAll();}}

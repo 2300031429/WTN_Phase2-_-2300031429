@@ -1,0 +1,10 @@
+package com.campusflow.marksservice;
+import org.springframework.context.annotation.*;import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;import org.springframework.security.web.SecurityFilterChain;import org.springframework.security.oauth2.jwt.*;import org.springframework.security.oauth2.jose.jws.MacAlgorithm;import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;import org.springframework.http.HttpMethod;import javax.crypto.spec.SecretKeySpec;import java.nio.charset.StandardCharsets;
+@Configuration public class SecurityConfig {
+ @Bean @Profile("!secure") SecurityFilterChain lab(HttpSecurity http) throws Exception{return http.csrf(x->x.disable()).authorizeHttpRequests(a->a.anyRequest().permitAll()).build();}
+ @Bean @Profile("secure") SecurityFilterChain secure(HttpSecurity http) throws Exception {
+ JwtGrantedAuthoritiesConverter roles=new JwtGrantedAuthoritiesConverter();roles.setAuthoritiesClaimName("roles");roles.setAuthorityPrefix("ROLE_");JwtAuthenticationConverter converter=new JwtAuthenticationConverter();converter.setJwtGrantedAuthoritiesConverter(roles);
+ return http.csrf(x->x.disable()).sessionManagement(s->s.sessionCreationPolicy(org.springframework.security.config.http.SessionCreationPolicy.STATELESS)).authorizeHttpRequests(a->a.requestMatchers("/actuator/health","/swagger-ui/**","/swagger-ui.html","/v3/api-docs/**").permitAll().requestMatchers(HttpMethod.GET,"/**").hasAnyRole("ADMIN","FACULTY","STUDENT").anyRequest().hasAnyRole("ADMIN","FACULTY")).oauth2ResourceServer(o->o.jwt(j->j.jwtAuthenticationConverter(converter))).build();}
+ @Bean @Profile("secure") JwtDecoder decoder(@Value("${CAMPUS_JWT_SECRET:campusflow-local-development-secret-key-change-me}") String secret){return NimbusJwtDecoder.withSecretKey(new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8),"HmacSHA256")).macAlgorithm(MacAlgorithm.HS256).build();}
+}

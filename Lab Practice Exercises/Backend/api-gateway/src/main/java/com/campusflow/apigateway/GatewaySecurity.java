@@ -1,0 +1,12 @@
+package com.campusflow.apigateway;
+import org.springframework.context.annotation.*;import org.springframework.beans.factory.annotation.Value;import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;import org.springframework.security.config.web.server.ServerHttpSecurity;import org.springframework.security.web.server.SecurityWebFilterChain;import org.springframework.security.oauth2.jwt.*;import org.springframework.security.oauth2.jose.jws.MacAlgorithm;import org.springframework.security.oauth2.server.resource.authentication.*;import org.springframework.security.web.server.context.NoOpServerSecurityContextRepository;import org.springframework.http.HttpMethod;import javax.crypto.SecretKey;import javax.crypto.spec.SecretKeySpec;import java.nio.charset.StandardCharsets;import com.nimbusds.jose.jwk.source.ImmutableSecret;
+@Configuration @EnableWebFluxSecurity public class GatewaySecurity {
+ @Bean SecretKey signingKey(@Value("${CAMPUS_JWT_SECRET:campusflow-local-development-secret-key-change-me}") String secret){return new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8),"HmacSHA256");}
+ @Bean JwtEncoder encoder(SecretKey key){return new NimbusJwtEncoder(new ImmutableSecret<>(key));}
+ @Bean ReactiveJwtDecoder decoder(SecretKey key){return NimbusReactiveJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS256).build();}
+ @Bean @Profile("!secure") SecurityWebFilterChain lab(ServerHttpSecurity http){return http.csrf(ServerHttpSecurity.CsrfSpec::disable).authorizeExchange(a->a.anyExchange().permitAll()).build();}
+ @Bean @Profile("secure") SecurityWebFilterChain secure(ServerHttpSecurity http){
+ JwtGrantedAuthoritiesConverter roles=new JwtGrantedAuthoritiesConverter();roles.setAuthoritiesClaimName("roles");roles.setAuthorityPrefix("ROLE_");JwtAuthenticationConverter converter=new JwtAuthenticationConverter();converter.setJwtGrantedAuthoritiesConverter(roles);
+ return http.csrf(ServerHttpSecurity.CsrfSpec::disable).securityContextRepository(NoOpServerSecurityContextRepository.getInstance()).authorizeExchange(a->a.pathMatchers("/api/auth/login","/actuator/health").permitAll().pathMatchers(HttpMethod.GET,"/api/**").hasAnyRole("ADMIN","FACULTY","STUDENT").pathMatchers("/api/students","/api/students/**").hasRole("ADMIN").pathMatchers("/api/courses","/api/courses/**","/api/marks","/api/marks/**").hasAnyRole("ADMIN","FACULTY").anyExchange().denyAll()).oauth2ResourceServer(o->o.jwt(j->j.jwtAuthenticationConverter(new ReactiveJwtAuthenticationConverterAdapter(converter)))).build();
+ }
+}

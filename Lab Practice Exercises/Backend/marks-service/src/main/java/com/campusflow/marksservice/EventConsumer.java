@@ -1,0 +1,6 @@
+package com.campusflow.marksservice;
+import com.fasterxml.jackson.databind.*;import org.springframework.stereotype.Component;import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;import org.springframework.kafka.annotation.KafkaListener;import java.time.Instant;import org.slf4j.*;
+@Component @ConditionalOnProperty(name="campus.kafka.enabled",havingValue="true") public class EventConsumer {
+ private final NotificationRepository notifications;private final ObjectMapper json;private final Logger log=LoggerFactory.getLogger(getClass());public EventConsumer(NotificationRepository notifications,ObjectMapper json){this.notifications=notifications;this.json=json;}
+ @KafkaListener(topics="student-events",groupId="campusflow-marks") public void receive(String event) throws Exception{JsonNode n=json.readTree(event);if(!"STUDENT_REGISTERED".equals(n.path("type").asText()))return;String id=n.path("eventId").asText();if(id.isBlank())throw new IllegalArgumentException("Missing eventId");if(notifications.existsById(id))return;Notification x=new Notification();x.eventId=id;x.studentId=n.path("studentId").asLong();x.message="Registration received for "+n.path("studentName").asText();x.receivedAt=Instant.now().toString();notifications.save(x);log.info("Received registration event {}",id);}
+}

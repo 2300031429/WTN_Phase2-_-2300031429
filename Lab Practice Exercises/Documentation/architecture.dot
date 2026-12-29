@@ -1,0 +1,27 @@
+digraph CampusFlow {
+ graph [rankdir=LR,bgcolor="#F1F5F9",pad=.4,nodesep=.55,ranksep=.8,fontname="Arial",labelloc=t,label="CampusFlow | Secure microservice architecture",fontsize=25,fontcolor="#10203A"];
+ node [shape=box,style="rounded,filled",fontname="Arial",fontsize=13,color="#DCE5EF",fillcolor="white",fontcolor="#10203A",margin=".2,.13"];
+ edge [fontname="Arial",fontsize=10,color="#64748B",fontcolor="#334155",arrowsize=.75];
+ React [label="React dashboard\n:5173",fillcolor="#E0F5EF",color="#0F766E"];
+ Gateway [label="API Gateway\nJWT + routing | :8080",fillcolor="#10203A",fontcolor="white",color="#10203A"];
+ Eureka [label="Eureka discovery\n:8761",fillcolor="#EDE9FE",color="#7C3AED"];
+ Student [label="Student Service\n:8081",fillcolor="#E0F5EF",color="#0F766E"];
+ Course [label="Course Service\n:8082",fillcolor="#DBEAFE",color="#2563EB"];
+ Marks [label="Marks Service\n:8083",fillcolor="#FEF3C7",color="#D97706"];
+ Kafka [label="Kafka topic\nstudent-events :9092",fillcolor="#EDE9FE",color="#7C3AED"];
+ Sdb [label="student_service",shape=cylinder,fillcolor="#FFFFFF"];
+ Cdb [label="course_service",shape=cylinder,fillcolor="#FFFFFF"];
+ Mdb [label="marks_service",shape=cylinder,fillcolor="#FFFFFF"];
+ React->Gateway [label="Bearer JWT"];
+ Gateway->Student [label="/api/students"];
+ Gateway->Course [label="/api/courses"];
+ Gateway->Marks [label="/api/marks"];
+ Gateway->Eureka [style=dashed,label="discover"];
+ Student->Eureka [style=dashed,arrowhead=none];
+ Course->Eureka [style=dashed,arrowhead=none];
+ Marks->Eureka [style=dashed,arrowhead=none];
+ Student->Course [label="Feign + circuit breaker",color="#0F766E"];
+ Student->Kafka [label="registration event",color="#7C3AED"];
+ Kafka->Marks [label="consume / notify",color="#7C3AED"];
+ Student->Sdb;Course->Cdb;Marks->Mdb;
+}

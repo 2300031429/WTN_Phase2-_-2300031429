@@ -1,0 +1,16 @@
+package com.campusflow.studentservice;
+import org.springframework.web.bind.annotation.*;import org.springframework.http.*;import org.springframework.data.domain.*;import jakarta.validation.Valid;import io.swagger.v3.oas.annotations.Operation;import io.swagger.v3.oas.annotations.responses.ApiResponse;import java.util.*;
+@RestController @RequestMapping("/students") public class StudentController {
+ private final StudentService service;private final RegistrationPublisher publisher;
+ public StudentController(StudentService service,RegistrationPublisher publisher){this.service=service;this.publisher=publisher;}
+ @Operation(summary="List all students",responses=@ApiResponse(responseCode="200",description="Students returned")) @GetMapping public List<Student> all(){return service.all();}
+ @Operation(summary="Get student by ID",responses={@ApiResponse(responseCode="200",description="Found"),@ApiResponse(responseCode="404",description="Not found")}) @GetMapping("/{id}") public Student get(@PathVariable Long id){return service.get(id);}
+ @Operation(summary="Register a student",responses={@ApiResponse(responseCode="201",description="Created"),@ApiResponse(responseCode="400",description="Invalid information"),@ApiResponse(responseCode="409",description="Duplicate email")}) @PostMapping @ResponseStatus(HttpStatus.CREATED) public Student create(@Valid @RequestBody StudentRequest r){Student s=service.create(r);publisher.publish(s);return s;}
+ @Operation(summary="Update student",responses={@ApiResponse(responseCode="200",description="Updated"),@ApiResponse(responseCode="404",description="Not found")}) @PutMapping("/{id}") public Student update(@PathVariable Long id,@Valid @RequestBody StudentRequest r){return service.update(id,r);}
+ @Operation(summary="Delete student",responses={@ApiResponse(responseCode="204",description="Deleted"),@ApiResponse(responseCode="404",description="Not found")}) @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id){service.delete(id);}
+ @GetMapping("/page") public Page<Student> page(@RequestParam(defaultValue="0") int page,@RequestParam(defaultValue="10") int size,@RequestParam(defaultValue="studentName") String sort,@RequestParam(defaultValue="asc") String direction){
+ if(!Set.of("studentId","studentName","marks","department").contains(sort)||page<0||size<1||size>100||!Set.of("asc","desc").contains(direction.toLowerCase()))throw new org.springframework.web.server.ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid paging parameters");return service.page(PageRequest.of(page,size,Sort.by(Sort.Direction.fromString(direction),sort)));}
+ @GetMapping("/search") public List<Student> search(@RequestParam(required=false) String department,@RequestParam(required=false) String name,@RequestParam(required=false) Integer minimum){return service.search(department,name,minimum);}
+ @GetMapping("/exact-name") public List<Student> exact(@RequestParam String name){return service.exactName(name);}
+ @GetMapping("/average") public Map<String,Double> average(){return Map.of("average",service.average());}
+}

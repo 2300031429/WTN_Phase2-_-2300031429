@@ -1,0 +1,3 @@
+package com.campusflow.monolith;
+import jakarta.persistence.*;import jakarta.validation.constraints.*;import java.util.*;import com.fasterxml.jackson.annotation.JsonIgnore;
+@Entity @Table(name="departments") public class Department {@Id @GeneratedValue(strategy=GenerationType.IDENTITY) public Long id;@NotBlank public String departmentName;@OneToMany(mappedBy="academicDepartment") @JsonIgnore public List<Student> students=new ArrayList<>();}

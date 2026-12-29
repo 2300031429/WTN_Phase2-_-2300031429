@@ -1,0 +1,15 @@
+node_modules/
+target/
+dist/
+.env*
+*.log
+.settings/
+.project
+.classpath
+*.launch
+application-local.properties
+
+.angular/
+.env*
+*.class
+**/angular/basics.js
