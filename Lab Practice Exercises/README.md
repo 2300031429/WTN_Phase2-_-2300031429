@@ -1,7 +1,5 @@
 <div align="center">
 
-# 🎓 CAMPUSFLOW
-
 ### Academic Management & Full-Stack Engineering
 
 **Wipro TalentNext | Individual Practical Portfolio**
@@ -450,10 +448,7 @@ mvn test
 
 | Deliverable | Link |
 |---|---|
-| 📄 Hands-on Lab Execution Evidence (49 Pages) | [View PDF](./CampusFlow_Lab_Execution_Evidence_Chetan_Kalagarla.pdf) |
-| 🎬 Capstone Project Demonstration | [Watch / Download Video](./CampusFlow_Demonstration_Chetan_Kalagarla.mp4) |
-
-
+| 📄 Hands-on Lab Execution Evidence (49 Pages) |/Lab_Execution_Evidence.pdf.pdf.pdf) |
 ## 📖 Project Documentation
 
 | Document | Description |
@@ -503,13 +498,12 @@ Use synthetic data and local demonstration credentials only.
 
 ## 👨‍💻 Developer
 
-### Chetan Kalagarla
+### Papasani Praveen Kumar Reddy
 
 **B.Tech — Computer Science and Engineering**
 
 **Wipro TalentNext | Individual Assignment**
 
-[![GitHub](https://img.shields.io/badge/GitHub-ChetanKalagarla-10203A?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ChetanKalagarla)
 
 <br>
 
